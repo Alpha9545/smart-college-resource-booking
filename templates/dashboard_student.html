@@ -1,0 +1,54 @@
+{% extends "base_student.html" %}
+
+{% block content %}
+
+<!-- FullCalendar CSS -->
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+
+<style>
+.fc-event-title {
+    white-space: normal !important;
+}
+</style>
+
+<h1 class="text-3xl font-bold text-gray-700 mb-6">
+Resource Availability
+</h1>
+
+<!-- Calendar Card -->
+<div class="bg-white p-6 rounded-lg shadow">
+
+<div id="calendar"></div>
+
+</div>
+
+<!-- FullCalendar JS -->
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    var calendarEl = document.getElementById('calendar');
+
+    var calendar = new FullCalendar.Calendar(calendarEl, {
+
+        initialView: 'dayGridMonth',
+
+        height: 650,
+
+        events: '/api/bookings',
+
+        eventDidMount: function(info) {
+            info.el.title = info.event.title;
+        },
+
+        eventDisplay: 'block'
+
+    });
+
+    calendar.render();
+
+});
+</script>
+
+{% endblock %}

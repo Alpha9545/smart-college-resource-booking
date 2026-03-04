@@ -1,0 +1,94 @@
+{% extends "base_admin.html" %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto">
+
+<h1 class="text-3xl font-bold text-gray-700 mb-6">
+Teacher Approvals
+</h1>
+
+<div class="bg-white shadow-lg rounded-lg overflow-hidden">
+
+<table class="min-w-full text-left">
+
+<thead class="bg-gray-200">
+<tr>
+<th class="py-3 px-6">Name</th>
+<th class="py-3 px-6">Email</th>
+<th class="py-3 px-6">Faculty</th>
+<th class="py-3 px-6">Status</th>
+<th class="py-3 px-6">Action</th>
+</tr>
+</thead>
+
+<tbody class="divide-y">
+
+{% for t in teachers %}
+
+<tr class="hover:bg-gray-50">
+
+<td class="py-3 px-6 font-medium">
+{{ t.name }}
+</td>
+
+<td class="py-3 px-6">
+{{ t.email }}
+</td>
+
+<td class="py-3 px-6">
+{{ t.faculty_name }}
+</td>
+
+<td class="py-3 px-6">
+
+{% if t.status == 'approved' %}
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+Approved
+</span>
+
+{% elif t.status == 'pending' %}
+<span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm">
+Pending
+</span>
+
+{% else %}
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+Rejected
+</span>
+{% endif %}
+
+</td>
+
+<td class="py-3 px-6">
+
+{% if t.status == 'pending' %}
+
+<a href="/admin/approve-teacher/{{ t.id }}"
+class="bg-green-500 text-white px-4 py-1 rounded hover:bg-green-600 transition">
+Approve
+</a>
+
+{% else %}
+
+<span class="text-gray-400">
+Approved
+</span>
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+{% endblock %}

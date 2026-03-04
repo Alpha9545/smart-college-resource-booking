@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Manage Bookings</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+
+<body class="bg-gray-100 p-10">
+
+<div class="max-w-7xl mx-auto">
+
+<h2 class="text-3xl font-bold text-gray-700 mb-6">
+All Booking Requests
+</h2>
+
+<div class="bg-white shadow-lg rounded-lg overflow-hidden">
+
+<table class="min-w-full text-left">
+
+<thead class="bg-gray-200">
+<tr>
+<th class="py-3 px-6">Teacher</th>
+<th class="py-3 px-6">Resource</th>
+<th class="py-3 px-6">Date</th>
+<th class="py-3 px-6">Start</th>
+<th class="py-3 px-6">End</th>
+<th class="py-3 px-6">Status</th>
+<th class="py-3 px-6">Action</th>
+</tr>
+</thead>
+
+<tbody class="divide-y">
+
+{% for b in bookings %}
+<tr class="hover:bg-gray-50">
+
+<td class="py-3 px-6 font-medium">
+{{ b.teacher_name }}
+</td>
+
+<td class="py-3 px-6">
+{{ b.resource_name }}
+</td>
+
+<td class="py-3 px-6">
+{{ b.booking_date }}
+</td>
+
+<td class="py-3 px-6">
+{{ b.start_time }}
+</td>
+
+<td class="py-3 px-6">
+{{ b.end_time }}
+</td>
+
+<td class="py-3 px-6">
+
+{% if b.status == 'approved' %}
+<span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+Approved
+</span>
+
+{% elif b.status == 'pending' %}
+<span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm">
+Pending
+</span>
+
+{% else %}
+<span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm">
+Rejected
+</span>
+{% endif %}
+
+</td>
+
+<td class="py-3 px-6">
+
+{% if b.status == 'pending' %}
+
+<a href="/admin/approve/{{ b.id }}"
+class="bg-green-500 text-white px-3 py-1 rounded hover:bg-green-600 mr-2">
+Approve
+</a>
+
+<a href="/admin/reject/{{ b.id }}"
+class="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">
+Reject
+</a>
+
+{% else %}
+<span class="text-gray-400">No Action</span>
+{% endif %}
+
+</td>
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="mt-6">
+<a href="/admin/dashboard"
+class="bg-gray-700 text-white px-5 py-2 rounded hover:bg-gray-800">
+Back to Dashboard
+</a>
+</div>
+
+</div>
+
+</body>
+</html>

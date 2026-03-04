@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h2>Admin Analytics Dashboard</h2>
+
+<canvas id="resourceChart" width="400" height="200"></canvas>
+<br><br>
+<canvas id="statusChart" width="400" height="200"></canvas>
+
+<br>
+<a href="/admin/dashboard">Back</a>
+
+<script>
+const resourceLabels = [
+    {% for r in resource_data %}
+        "{{ r.name }}",
+    {% endfor %}
+];
+
+const resourceCounts = [
+    {% for r in resource_data %}
+        {{ r.total }},
+    {% endfor %}
+];
+
+const statusLabels = [
+    {% for s in status_data %}
+        "{{ s.status }}",
+    {% endfor %}
+];
+
+const statusCounts = [
+    {% for s in status_data %}
+        {{ s.total }},
+    {% endfor %}
+];
+
+// Resource Usage Chart
+new Chart(document.getElementById('resourceChart'), {
+    type: 'bar',
+    data: {
+        labels: resourceLabels,
+        datasets: [{
+            label: 'Bookings per Resource',
+            data: resourceCounts
+        }]
+    }
+});
+
+// Booking Status Chart
+new Chart(document.getElementById('statusChart'), {
+    type: 'pie',
+    data: {
+        labels: statusLabels,
+        datasets: [{
+            data: statusCounts
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart College Resource Booking</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<script>
+
+fetch("/api/upcoming-bookings")
+.then(res => res.json())
+.then(data => {
+
+const container = document.getElementById("bookingPreview");
+
+data.forEach(b => {
+
+container.innerHTML += `
+<div class="bg-gray-100 p-6 rounded-lg shadow">
+
+<h3 class="text-xl font-semibold mb-2">
+${b.resource_name}
+</h3>
+
+<p class="text-gray-600">
+Teacher: ${b.teacher_name}
+</p>
+
+<p class="text-gray-600">
+Date: ${b.booking_date}
+</p>
+
+<p class="text-gray-600">
+Time: ${b.start_time} - ${b.end_time}
+</p>
+
+</div>
+`;
+
+});
+
+});
+
+</script>
+
+<body class="bg-gray-100">
+
+<!-- Navbar -->
+<nav class="bg-white shadow sticky top-0 z-50">
+
+<div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+<h1 class="text-2xl font-bold text-blue-600">
+Smart Resource Booking
+</h1>
+
+<div class="space-x-4">
+
+<a href="/login"
+class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+Login
+</a>
+
+<a href="/register-teacher"
+class="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700 transition">
+Register as Teacher
+</a>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-24">
+
+<div class="max-w-6xl mx-auto text-center px-6">
+
+<h1 class="text-5xl font-bold mb-6 leading-tight">
+Smart College Resource  
+Booking System
+</h1>
+
+<p class="text-xl mb-10 max-w-2xl mx-auto">
+Easily manage classrooms, labs, seminar halls, and equipment bookings
+through a centralized smart scheduling system.
+</p>
+
+<a href="/login"
+class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-200 transition">
+Get Started
+</a>
+
+</div>
+
+</section>
+
+
+<!-- Features Section -->
+<section class="py-20">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold text-center mb-14">
+System Features
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">📅</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Resource Booking
+</h3>
+
+<p class="text-gray-600">
+Teachers can request labs, classrooms, and seminar halls for specific time slots.
+</p>
+
+</div>
+
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">⚡</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Conflict Prevention
+</h3>
+
+<p class="text-gray-600">
+Automatic detection prevents double booking of college resources.
+</p>
+
+</div>
+
+
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">📊</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Analytics Dashboard
+</h3>
+
+<p class="text-gray-600">
+Admins can monitor booking statistics and system usage.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- Roles Section -->
+<section class="bg-gray-50 py-20">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold text-center mb-14">
+User Roles
+</h2>
+
+<div class="grid md:grid-cols-3 gap-8">
+
+<!-- Admin -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">🛠️</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Admin
+</h3>
+
+<p class="text-gray-600">
+Manages resources, approves booking requests, and views analytics.
+</p>
+
+</div>
+
+
+<!-- Teacher -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">👨‍🏫</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Teacher
+</h3>
+
+<p class="text-gray-600">
+Request bookings for labs, classrooms, and seminar halls.
+</p>
+
+</div>
+
+
+<!-- Student -->
+<div class="bg-white p-8 rounded-xl shadow hover:shadow-lg transition text-center">
+
+<div class="text-4xl mb-4">🎓</div>
+
+<h3 class="text-xl font-semibold mb-2">
+Student
+</h3>
+
+<p class="text-gray-600">
+View resource availability through the booking calendar.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Upcoming Bookings Preview -->
+<section class="py-20 bg-white">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold text-center mb-12">
+Upcoming Resource Bookings
+</h2>
+
+<div id="bookingPreview"
+class="grid md:grid-cols-3 gap-6">
+
+</div>
+
+</div>
+
+</section>
+<!-- Footer -->
+<footer class="bg-gray-900 text-gray-300 py-6 text-center">
+
+<p>
+© 2026 Smart College Resource Booking System
+</p>
+
+</footer>
+
+</body>
+</html>
